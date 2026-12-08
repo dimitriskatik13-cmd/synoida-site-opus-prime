@@ -22,9 +22,10 @@
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-  <!-- Γραμματοσειρές τοπικά (assets/fonts): χωρίς αίτημα προς Google, font-display swap -->
-  <link rel="preload" href="assets/fonts/inter-400-greek.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/comfortaa-700-greek.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Γραμματοσειρές τοπικά (assets/fonts): χωρίς αίτημα προς Google, font-display swap. Ένα αρχείο ανά αλφάβητο για όλα τα βάρη (_build/tools/make_fonts.py).
+       Προφόρτωση μόνο των δύο ελληνικών: με τέσσερις η πρώτη εμφάνιση αργούσε στο αργό δίκτυο (δοκιμή 08/12/2026) -->
+  <link rel="preload" href="assets/fonts/inter-greek.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/comfortaa-greek.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts.css" />
 
   <!-- Tailwind: προ-παραγμένο στατικό CSS (από _build/gen_css.py — χωρίς runtime JS) -->
@@ -98,6 +99,8 @@
     .mosaic { position:relative; aspect-ratio:1; overflow:hidden; border-radius:28px; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); }
     .mosaic .tile { position:relative; background-image:var(--img); background-size:auto 200%; background-position: calc(21.43% + var(--x) * 28.57%) calc(var(--y) * 100%);   /* 3:2 photo, centre-cropped to the square like object-fit: cover */ will-change:transform,opacity;
       --fi: clamp(0, calc((var(--p,1) - var(--d,0)) / 0.42), 1); }
+    /* μικρή οθόνη με πυκνότητα έως 2x: αρκεί η φωτογραφία των 800px */
+    @media (max-width: 640px) and (max-resolution: 2dppx), (max-width: 640px) and (-webkit-max-device-pixel-ratio: 2) { .mosaic .tile { background-image:var(--img-sm, var(--img)); } }
     .js .mosaic .tile { transform: translate3d(calc((1 - var(--fi)) * var(--dx)), calc((1 - var(--fi)) * var(--dy)), 0) scale(calc(0.9 + var(--fi) * 0.106)); opacity: calc(0.08 + var(--fi) * 0.92); }   /* ends at 1.006 so the pieces overlap by a hair: no seams */
     .mosaic .tile.chip::after { content:""; position:absolute; inset:0; background:var(--chip,#F7941D); opacity: clamp(0, calc(1 - var(--fi) * 1.25), 1); }
     .steps-draw { position:relative; }

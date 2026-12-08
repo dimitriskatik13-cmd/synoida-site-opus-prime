@@ -81,7 +81,7 @@ for outfile, (title, desc, page) in PAGES.items():
         # on this page the call bar's second button would point to itself: offer email instead
         out = out.replace('<a href="contact-us.html" class="callbar-contact">Επικοινωνία</a>', '<a href="mailto:info@synoida.gr" class="callbar-contact">Email</a>', 1)
     # Content versions keep iterative previews fresh without changing images.
-    for asset in ('preview.css', 'polish.css', 'system.css', 'stars-mark.js', 'contact.js', 'therapy-motion.js', 'assessment-motion.js'):
+    for asset in ('stars-mark.js', 'contact.js', 'therapy-motion.js', 'assessment-motion.js'):
         with open(os.path.join(ROOT, 'assets', asset), 'rb') as asset_file:
             version = hashlib.sha256(asset_file.read()).hexdigest()[:12]
         out = out.replace('"assets/%s"' % asset, '"assets/%s?v=%s"' % (asset, version))
@@ -106,7 +106,6 @@ for outfile, (title, desc, page) in PAGES.items():
     out = out.replace('src="assets/hero-room-fg.webp" alt=""', 'src="assets/hero-room-fg.webp" srcset="assets/hero-room-fg-1920.webp 1920w, assets/hero-room-fg-2880.webp 2880w" sizes="100vw" alt=""', 1)
     if '--final' in sys.argv:
         out = out.replace('  <!-- demo deployment: εκτός ευρετηρίασης -->\n  <meta name="robots" content="noindex, nofollow" />\n', '')
-        out = re.sub(r'<link rel="stylesheet" href="assets/preview\.css[^"]*" />\s*<link rel="stylesheet" href="assets/polish\.css[^"]*" />\s*<link rel="stylesheet" href="assets/system\.css[^"]*" />', '<link rel="stylesheet" href="assets/bundle.min.css" />', out)
     leftover = sorted(set(re.findall(r'\{\{[A-Z_]+\}\}', out)))
     if leftover:
         sys.exit('Unresolved placeholders in %s: %s' % (outfile, ', '.join(leftover)))
@@ -123,16 +122,9 @@ sm.append('</urlset>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
 
 if '--final' in sys.argv:
-    # Ένα minified CSS αντί για δύο, και robots που επιτρέπει την ευρετηρίαση.
-    def _minify(css):
-        css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
-        css = re.sub(r'\s+', ' ', css)
-        css = re.sub(r'\s*([{};:,>])\s*', r'\1', css)
-        return css.replace(';}', '}').strip()
-    bundle = _minify(open(os.path.join(ROOT, 'assets', 'preview.css'), encoding='utf-8').read() + '\n' + open(os.path.join(ROOT, 'assets', 'polish.css'), encoding='utf-8').read() + '\n' + open(os.path.join(ROOT, 'assets', 'system.css'), encoding='utf-8').read())
-    open(os.path.join(ROOT, 'assets', 'bundle.min.css'), 'w', encoding='utf-8').write(bundle)
+    # robots που επιτρέπει την ευρετηρίαση
     open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n' % BASE_URL)
-    print('FINAL: bundle.min.css %d KB, robots allow, noindex removed' % (len(bundle.encode()) // 1024))
+    print('FINAL: robots allow, noindex removed')
 
 
 # αναγέννηση στατικού CSS από τις built σελίδες
@@ -144,6 +136,81 @@ else:
     print(r.stdout.strip() or r.stderr.strip())
     if r.returncode != 0:
         sys.exit('gen_css.py failed — το assets/site.css ΔΕΝ ανανεώθηκε')
+
+# CSS: πέντε αρχεία με αυτή τη σειρά (fonts, site, preview, polish, system), το καθένα με ?v= από το περιεχόμενό του.
+# Η ένωση σε ένα αρχείο (--bundle) γλιτώνει περίπου 8 KB συμπιεσμένα, αλλά στη δοκιμή αργού δικτύου (08/12/2026)
+# καθυστέρησε την πρώτη εμφάνιση: το ένα αρχείο παίρνει ένα μερίδιο της γραμμής, τα πέντε παίρνουν πέντε. Γι' αυτό δεν είναι προεπιλογή.
+CSS_SOURCES = ('fonts.css', 'site.css', 'preview.css', 'polish.css', 'system.css')
+CSS_LINKS = re.compile(r'<link rel="stylesheet" href="assets/fonts\.css" />.*?<link rel="stylesheet" href="assets/system\.css" />', re.S)
+
+
+def minify_css(css):
+    """Ασφαλής σμίκρυνση: σχόλια και περιττά κενά, χωρίς να αγγίζει strings, url(...) ή κενά που έχουν νόημα."""
+    out, i, n = [], 0, len(css)
+    def last(): return out[-1] if out else ''
+    def drop_space():
+        while out and out[-1] == ' ': out.pop()
+    while i < n:
+        c = css[i]
+        if css.startswith('/*', i):
+            j = css.find('*/', i + 2); i = n if j < 0 else j + 2
+            if last() != ' ': out.append(' ')
+        elif c in '"\'':
+            j = i + 1
+            while j < n and css[j] != c: j += 2 if css[j] == '\\' else 1
+            out.append(css[i:j + 1]); i = j + 1
+        elif css[i:i + 4].lower() == 'url(' and css[i + 4:i + 5] not in '"\'':
+            j = css.find(')', i); out.append(css[i:j + 1]); i = j + 1
+        elif c.isspace():
+            if last() not in ('', ' ', '{', '}', ';'): out.append(' ')   # το κενό μετά από κόμμα μένει: έτσι οι κανόνες βγαίνουν ίδιοι με τις πηγές
+            i += 1
+        elif c in '{};,':
+            drop_space()
+            if c == '}' and last() == ';': out.pop()
+            if c == ';' and last() == ':': out.append(' ')      # «--x: ;» μένει όπως είναι για παλιούς browsers
+            if c == '}' and last() == ':': out.append(' ')
+            out.append(c); i += 1
+        elif c == ':':
+            out.append(c); i += 1
+            j = i
+            while j < n and css[j].isspace(): j += 1
+            if j > i and j < n and css[j] not in ';}': i = j     # κενό μετά από «:» δεν έχει ποτέ νόημα, πριν από «:» έχει
+        else:
+            out.append(c); i += 1
+    return ''.join(out).strip()
+
+
+def _rewrite(change):
+    for outfile in built:
+        path = os.path.join(ROOT, outfile)
+        html = change(open(path, encoding='utf-8').read(), outfile)
+        open(path, 'w', encoding='utf-8').write(html)
+
+
+if '--bundle' in sys.argv:
+    bundle = '\n'.join(minify_css(open(os.path.join(ROOT, 'assets', name), encoding='utf-8').read()) for name in CSS_SOURCES)
+    open(os.path.join(ROOT, 'assets', 'bundle.min.css'), 'w', encoding='utf-8').write(bundle + '\n')
+    version = hashlib.sha256(bundle.encode('utf-8')).hexdigest()[:12]
+    def _one(html, outfile):
+        html, count = CSS_LINKS.subn('<link rel="stylesheet" href="assets/bundle.min.css?v=%s" />' % version, html)
+        if count != 1:
+            sys.exit('bundle: δεν βρέθηκαν οι πέντε γραμμές stylesheet στο %s' % outfile)
+        return html
+    _rewrite(_one)
+    print('CSS: bundle.min.css %.1f KB από %d αρχεία (--bundle)' % (len(bundle.encode('utf-8')) / 1024, len(CSS_SOURCES)))
+else:
+    versions = {}
+    for name in CSS_SOURCES:
+        with open(os.path.join(ROOT, 'assets', name), 'rb') as css_file:
+            versions[name] = hashlib.sha256(css_file.read()).hexdigest()[:12]
+    def _five(html, outfile):
+        for name in CSS_SOURCES:
+            if '"assets/%s"' % name not in html:
+                sys.exit('css: λείπει το %s από το %s' % (name, outfile))
+            html = html.replace('"assets/%s"' % name, '"assets/%s?v=%s"' % (name, versions[name]))
+        return html
+    _rewrite(_five)
+    print('CSS: %d αρχεία, %.1f KB' % (len(CSS_SOURCES), sum(os.path.getsize(os.path.join(ROOT, 'assets', name)) for name in CSS_SOURCES) / 1024))
 
 # έλεγχοι συνέπειας: orphan fragments / stale outputs
 orphans = sorted(set(f for f in os.listdir(FRAG) if f.endswith('.html')) - set(PAGES))
