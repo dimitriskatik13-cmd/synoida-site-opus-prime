@@ -121,6 +121,10 @@ main .depth-clip,main .mosaic,.speech-photo .depth-clip,.specialty-photo .depth-
 .assessment-photo img,.home-about .frame,.adult-refined .frame{border-radius:var(--r-leaf)}
 .home-about .rounded-\[2\.5rem\],.adult-refined .rounded-\[2\.5rem\]{border-radius:10px 70px 10px 10px}
 .therapy-photo{border-radius:var(--r-leaf-sm)}
+/* therapies page: each card carries the symbol and colour the therapy has on the home page */
+.therapy-photo::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--therapy-color)}
+.therapy-symbol{position:absolute;left:12px;bottom:15px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--therapy-color);color:#fff;box-shadow:0 0 0 3px #fff}
+.therapy-symbol svg{width:22px;height:22px}
 .home-refined .svc-card{border-radius:28px}
 .home-value{border-radius:24px}
 /* ---- 9. Therapy pages: one template ---- */
@@ -420,3 +424,71 @@ main.specialty-refined .specialty-signs .tm-count i{opacity:.75}
 main.specialty-refined .specialty-signs .tm-bar{background:rgba(255,255,255,.22)}
 /* the occupational red is a touch brighter on the dark grey only (numbers, rule, counter), so it reads like the blue and orange */
 main.specialty-occupational .specialty-signs{--accent:#F5484E}
+/* ---- Therapies page (κεντρική): scroll effects, see therapies-motion.js ---- */
+@media (prefers-reduced-motion:no-preference){
+  /* 1. a card opens: rule, photo, symbol */
+  .tp-on .therapy-photo{clip-path:inset(calc(100% - 3px) 0 0 0);transition:clip-path .95s cubic-bezier(.7,0,.2,1) .2s}
+  .tp-on .therapy-photo::after{transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .tp-on .therapy-symbol{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.55,.5,1) .9s}
+  .tp-on .tp-in .therapy-photo{clip-path:inset(0 0 0 0)}
+  .tp-on .tp-in .therapy-photo::after{transform:scaleX(1)}
+  .tp-on .tp-in .therapy-symbol{transform:scale(1)}
+  /* 2. depth: the photo is a little larger than its frame and travels inside it */
+  .tp-on .therapy-photo img{scale:1.1;translate:0 var(--py,0px)}
+  /* 3. the ring around the symbol fills while the card is being read (--fill 0 to 1, set on the card); the list shows the therapy in its colour */
+  .tp-on .therapy-symbol::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--therapy-color) calc(var(--fill,0) * 1turn),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
+  .tp-on .therapies-guide a{position:relative;transition:color .3s}
+  .tp-on .therapies-guide a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--therapy-color);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+  .tp-on .therapies-nav-dot{transition:transform .4s var(--ease)}
+  .tp-on .therapies-guide li.is-on a{color:var(--ink-strong)}
+  .tp-on .therapies-guide li.is-on a::after{transform:scaleX(1)}
+  .tp-on .therapies-guide li.is-on .therapies-nav-dot{transform:scale(1.8)}
+}
+/* Θεραπείες hero: fewer words on the photo, the heading in two tones as on the homepage, and the photo keeps its colours:
+   the scrim sits only behind the text (left on wide screens, bottom on narrow ones) */
+.therapies-hero-accent{display:block;color:#8DC63F;font-size:.8em;line-height:1.15;margin-top:6px}
+.therapies-hero h1,.therapies-refined .therapies-hero-copy{text-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 22px rgba(0,0,0,.3)}
+.therapies-refined .therapies-hero-copy{max-width:520px}
+@media (min-width:1200px){
+  .therapies-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(35,36,34,.82) 0%,rgba(35,36,34,.68) 36%,rgba(35,36,34,.2) 60%,rgba(35,36,34,0) 78%),linear-gradient(0deg,rgba(35,36,34,.3) 0%,rgba(35,36,34,0) 45%)}
+  /* the photo is drawn a little larger from the left edge, so the coloured boxes sit beside the words, not under them */
+  .therapies-hero .hero-plane img{width:120%;max-width:none}
+}
+@media (min-width:701px) and (max-width:1199px){
+  .therapies-hero>div{min-height:600px}
+  .therapies-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.7) 40%,rgba(35,36,34,.12) 72%,rgba(35,36,34,0) 100%)}
+}
+@media (max-width:700px){
+  /* a taller photo on the phone: the top of it stays free of words */
+  .therapies-hero>div{min-height:560px}
+  .therapies-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.72) 48%,rgba(35,36,34,.14) 78%,rgba(35,36,34,0) 100%)}
+}
+/* «Η προσέγγισή μας»: one child, its own route. Seven therapy symbols, a line that passes through some of them.
+   Settled state (no JS, reduced motion): the whole route drawn, its three symbols in full colour. */
+/* user's choice 08/12/2026: the bright brand green here, as in the hero title, not the darker text green */
+.therapies-accent{color:#8DC63F}
+.therapies-way{display:block;width:100%;max-width:460px;height:auto;margin-top:36px;overflow:visible}
+.tw-plan{fill:none;stroke:#58595B;stroke-opacity:.32;stroke-width:2;stroke-linecap:round;stroke-dasharray:.5 8}
+.tw-route{fill:none;stroke:url(#twg);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+.tw-bg{fill:#fff}
+.tw-c{fill:var(--c);fill-opacity:.15}
+.tw-i{fill:none;stroke:var(--c);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.tw-r .tw-c{fill-opacity:1}
+.tw-r .tw-i{stroke:#fff}
+@media (max-width:600px){.therapies-way{margin-top:26px}}
+@media (prefers-reduced-motion:no-preference){
+  .tp-on .tw-pop{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .55s cubic-bezier(.3,1.55,.5,1);transition-delay:calc(var(--k) * 70ms)}
+  .tp-on .tw-in .tw-pop{transform:scale(1)}
+  .tp-on .tw-c{transition:fill-opacity .35s}
+  .tp-on .tw-i{transition:stroke .35s}
+  /* a symbol on the route takes its full colour when the line reaches it */
+  .tp-on .tw-r:not(.is-on) .tw-c{fill-opacity:.15}
+  .tp-on .tw-r:not(.is-on) .tw-i{stroke:var(--c)}
+  .tp-on .tw-in .tw-r.is-on .tw-pop{transform:scale(1.16);transition-delay:0s}
+}
+/* the list «Οι θεραπείες μας»: a little larger (user's request 08/12/2026); it was 12px everywhere */
+.therapies-guide a{font-size:14.5px;line-height:1.6}
+/* the list column is a little wider, so the longest name stays on one line at the larger size */
+@media (min-width:1051px){.therapies-directory-layout{grid-template-columns:262px minmax(0,1fr);gap:52px}}
+.therapies-nav-dot{width:7px;height:7px;flex-basis:7px}
+@media (max-width:800px){.therapies-guide a{font-size:13px}}
