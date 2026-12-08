@@ -1,6 +1,8 @@
-# ΣΥΝΟΙΔΑ · Δοκιμαστικό site, έκδοση Opus 5.5
+# ΣΥΝΟΙΔΑ · Βασική έκδοση του site (Prime, Opus 5.5)
 
-Ανεξάρτητο αντίγραφο που δουλεύει το Claude Opus 5.5. Βάση: η έκδοση Fable 5.1 (`synoida-site-fable-preview`, commit `0b970fe`), με όλο το ιστορικό της. Δημοσιεύεται στο https://dimitriskatik13-cmd.github.io/synoida-site-opus-preview/ και παραμένει εκτός ευρετηρίασης (`noindex`). Δεν αλλάζει ούτε το `synoida-site`, ούτε το `synoida-site-preview`, ούτε το `synoida-site-fable-preview`. Κατάσταση και ιστορικό αλλαγών: `STATE.md` στον γονικό φάκελο του AIOS.
+Η βασική έκδοση («Prime») του νέου site: η έκδοση Opus 1 πάνω στην οποία χτίστηκε η Fable 5.2. Μέχρι τις 08/12/2026 λεγόταν «Opus preview» (repo `synoida-site-opus-preview`).
+
+Ανεξάρτητο αντίγραφο που δούλεψε το Claude Opus 5.5. Βάση: η έκδοση Fable 5.1 (`synoida-site-fable-preview`, commit `0b970fe`), με όλο το ιστορικό της. Δημοσιεύεται στο https://dimitriskatik13-cmd.github.io/synoida-site-opus-prime/ και παραμένει εκτός ευρετηρίασης (`noindex`). Δεν αλλάζει ούτε το `synoida-site`, ούτε το `synoida-site-preview`, ούτε το `synoida-site-fable-preview`. Κατάσταση και ιστορικό αλλαγών: `STATE.md` στον γονικό φάκελο του AIOS.
 
 ---
 
