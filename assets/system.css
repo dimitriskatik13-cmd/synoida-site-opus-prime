@@ -552,3 +552,194 @@ main.specialty-consulting .specialty-focus{background:#f5f5f5}
   .specialty-consulting .specialty-process-list li{margin-top:52px}
   .specialty-consulting .specialty-process-list li:first-child{margin-top:40px}
 }
+/* Παιγνιοθεραπεία (09/12/2026): the same devices as the Συμβουλευτική page, in the orange of the therapy. Every rule is
+   under .specialty-play, because the Ψυχοθεραπεία page has the same colour and symbol and must not change.
+   The orange is used only on large elements (titles, numbers, lines, fills), never on paragraph text.
+   --accent is otherwise written only by therapy-motion.js: set here too, so the colour is not lost without JS. */
+main.specialty-play{--accent:var(--specialty-color)}
+.specialty-play .specialty-accent{color:var(--specialty-color)}
+.specialty-play .specialty-intro-copy h2 .specialty-accent{display:block}
+/* the colour of the intro title is carried by its second line, so the short rule under the h1 is not drawn on this page */
+.specialty-play .tm-rule{display:none}
+.specialty-play .specialty-intro-copy b{font-weight:600;color:#26282A}
+.specialty-play .specialty-dark b{font-weight:600;color:#fff}
+/* hero: the photo keeps its colours, the scrim sits only behind the words (same rule as the Συμβουλευτική hero) */
+.specialty-play .specialty-hero h1,.specialty-play .specialty-hero-copy>p,.specialty-play .specialty-hero-link{text-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 22px rgba(0,0,0,.3)}
+.specialty-play .specialty-hero-copy>p{max-width:540px}
+@media (min-width:1200px){
+  .specialty-play .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(35,36,34,.82) 0%,rgba(35,36,34,.68) 36%,rgba(35,36,34,.2) 60%,rgba(35,36,34,0) 78%),linear-gradient(0deg,rgba(35,36,34,.3) 0%,rgba(35,36,34,0) 45%)}
+}
+@media (min-width:701px) and (max-width:1199px){
+  .specialty-play .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.7) 40%,rgba(35,36,34,.12) 72%,rgba(35,36,34,0) 100%)}
+}
+/* the height of every other therapy hero (the old 475px of .layout-play would win otherwise) */
+.specialty-play .specialty-hero>div{min-height:520px}
+@media (max-width:700px){
+  .specialty-play .specialty-hero>div{min-height:540px}
+  /* phone: the shelf with the figures above the words; the corner with the seat is the photo of the intro */
+  .specialty-play .specialty-hero .hero-plane img{object-position:70% center}
+  .specialty-play .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.72) 48%,rgba(35,36,34,.14) 78%,rgba(35,36,34,0) 100%)}
+}
+/* intro photo: the same room as the hero, cut on its left corner (the egg seat, the soft toys, the boxes with the games);
+   the same 4/5 frame on the phone, so that the two frames of the room differ at every width */
+.specialty-play .specialty-photo img{aspect-ratio:4/5;object-position:14% 50%}
+/* «Πότε…»: only the line of the note takes the colour of the page */
+main.specialty-play .specialty-signs .specialty-context-note{border-left-color:var(--accent)}
+/* «Τι δουλεύουμε με το παιδί»: its own light ground, four rows in one column (no offset on the even rows), and the row
+   being read is marked: orange number, an orange line drawn on its border, darker title. One row at a time. */
+main.specialty-play .specialty-focus{background:#f5f5f5}
+main.specialty-play .specialty-domains>li:nth-child(even){margin-top:0}
+.specialty-play .tm-row{position:relative}
+.specialty-play .tm-row::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.specialty-play .tm-row.is-on:not(:has(~ .tm-row.is-on))::before{transform:scaleX(1)}
+.specialty-play .tm-row h3{transition:color .4s}
+.specialty-play .tm-row.is-on:not(:has(~ .tm-row.is-on)) h3{color:#26282A}
+.specialty-play .tm-row.is-on:not(:has(~ .tm-row.is-on)) .specialty-number{font-weight:600}
+.specialty-play .tm-row.is-on:has(~ .tm-row.is-on) .specialty-number{color:#58595B}
+/* without the script no row is ever «being read»: all four numbers take the colour, so the section is not left grey */
+main.specialty-play:not(.tm-on) .specialty-domains .specialty-number{color:var(--specialty-color)}
+/* reduced motion: the line of the row being read is shown at once, it is not drawn */
+@media (prefers-reduced-motion:reduce){
+  .specialty-play .tm-row::before{transition:none}
+}
+/* «Πώς προχωράμε μαζί σας»: three numbered stops on one line, as on the Συμβουλευτική page, in orange.
+   position:relative is stated here: otherwise it comes only from the script's .tm-rules and the circles pile up without JS. */
+.specialty-play .specialty-process-list li{position:relative;--on:clamp(0,calc((var(--p,1) * 3 - var(--k,0)) * 5),1);padding-top:38px}
+.specialty-play .specialty-process-list .specialty-number{display:grid;place-items:center;position:absolute;left:0;top:-18px;z-index:1;width:36px;height:36px;border-radius:50%;margin:0;padding:0;border:1.5px solid rgba(255,255,255,.55);background:#58595B;color:#fff;font-size:13px;font-weight:700;letter-spacing:0;line-height:1;box-shadow:inset 0 0 0 20px rgb(247 148 29 / var(--on))}
+.specialty-play .specialty-process-list .specialty-number{border-color:color-mix(in srgb,#F7941D calc(var(--on) * 100%),rgba(255,255,255,.55));color:color-mix(in srgb,#26282A calc(var(--on) * 100%),#fff)}
+.specialty-play .specialty-process-list.tm-rules>li::before{display:block;transform:scaleX(clamp(0,calc(var(--p,1) * 3 - var(--k,0)),1));transition:transform .2s linear;transition-delay:0s}
+.specialty-play .specialty-process-list h3{font-size:20px}
+.specialty-play .specialty-process-list p{font-size:15px;line-height:1.8}
+.specialty-play .specialty-process-layout>h2{margin-bottom:58px}
+@media (max-width:800px){
+  .specialty-play .specialty-process-layout>h2{margin-bottom:26px}
+  .specialty-play .specialty-process-list li{margin-top:52px}
+  .specialty-play .specialty-process-list li:first-child{margin-top:40px}
+}
+/* Ομάδες Κοινωνικών Δεξιοτήτων (09/12/2026): the same devices as the Παιγνιοθεραπεία page, in the green of the groups.
+   Every rule is under .specialty-social, so no other page changes.
+   --accent is otherwise written only by therapy-motion.js: set here too, so the colour is not lost without JS. */
+main.specialty-social{--accent:var(--specialty-color)}
+.specialty-social .specialty-accent{color:var(--specialty-color)}
+/* two-colour titles of the intro and of «Το σπιτάκι»: the green part starts on its own line (no single word left behind) */
+.specialty-social .specialty-intro-copy h2 .specialty-accent,.specialty-social .specialty-dark h2 .specialty-accent{display:block}
+/* the colour of the title is carried by its first word, so the short rule under the h1 is not drawn on this page */
+.specialty-social .tm-rule{display:none}
+.specialty-social .specialty-intro-copy b{font-weight:600;color:#26282A}
+.specialty-social .specialty-dark b{font-weight:600;color:#fff}
+/* hero: the photo keeps its colours, the scrim sits only behind the words (same rule as the Παιγνιοθεραπεία hero) */
+.specialty-social .specialty-hero h1,.specialty-social .specialty-hero-copy>p,.specialty-social .specialty-hero-link{text-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 22px rgba(0,0,0,.3)}
+.specialty-social .specialty-hero-copy>p{max-width:540px}
+@media (min-width:1200px){
+  .specialty-social .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(35,36,34,.82) 0%,rgba(35,36,34,.68) 36%,rgba(35,36,34,.2) 60%,rgba(35,36,34,0) 78%),linear-gradient(0deg,rgba(35,36,34,.3) 0%,rgba(35,36,34,0) 45%)}
+}
+@media (min-width:1024px){
+  /* the photo is drawn a little larger from the left edge (as on the Θεραπείες hero): the printer and the cables leave the
+     frame on the right, and the children's tables come out from under the words. From 1024px, so the cut does not jump at 1200px */
+  .specialty-social .specialty-hero .hero-plane img{width:112%;max-width:none}
+}
+@media (min-width:701px) and (max-width:1199px){
+  /* the scrim reaches a little higher than on the Παιγνιοθεραπεία hero: the green «Ομάδες» sits on a bright window with a green frame */
+  .specialty-social .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.74) 42%,rgba(35,36,34,.58) 58%,rgba(35,36,34,.12) 82%,rgba(35,36,34,0) 100%)}
+}
+@media (max-width:700px){
+  .specialty-social .specialty-hero>div{min-height:540px}
+  /* phone: the shelf with the games, the windows and the children's tables; the desk stays out of the frame */
+  .specialty-social .specialty-hero .hero-plane img{object-position:16% center}
+  /* the scrim stays dark up to the first line of the title (the green «Ομάδες» was lost on the green window frame); the shelf and the window above keep their colours */
+  .specialty-social .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(35,36,34,.9) 0%,rgba(35,36,34,.76) 50%,rgba(35,36,34,.62) 68%,rgba(35,36,34,.2) 88%,rgba(35,36,34,0) 100%)}
+}
+/* intro photo: the sitting room of the groups, in the same 4/5 frame on every width (in 6/5 the desk and the printer come in).
+   The source is 3:2, so a 4/5 frame always shows its full height: ceiling and strip light on top, cut grey chairs bottom left.
+   The photo is therefore drawn larger from a point low in the frame: the light and the chairs leave the frame; the six balloons,
+   the sofa, the books and the clock stay whole. `scale` is used because `transform` belongs to the scroll depth
+   (.js .depth-clip img: scale(1.1) and a travel of 15px each way). 1.386 = 1.26 × 1.1, so the cut is the same with the script,
+   without it and with reduced motion (where that transform is switched off). 1.386 is the value that fits: at 1.34 the
+   tip of the light and the edge of a chair come back, at 1.43 the yellow balloon and the end of the sofa are cut.
+   The frame stays covered at both ends of the travel down to 360px; at 320px it is short by half a pixel only at the very
+   start of the travel, when the photo is still below the screen. */
+.specialty-social .specialty-intro-layout .specialty-photo img{aspect-ratio:4/5;object-position:50% 50%;scale:1.386;transform-origin:51% 85%}
+@media (prefers-reduced-motion:no-preference){
+  .js .specialty-social .specialty-intro-layout .specialty-photo img{scale:1.26}
+}
+/* «Τι δουλεύουμε στην ομάδα»: its own light ground with the usual top spacing, and the row being read is marked:
+   green number, a green line drawn on its border, darker title. One row at a time. */
+main.specialty-social .specialty-focus{background:#f5f5f5}
+.specialty-social .tm-row{position:relative}
+.specialty-social .tm-row::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.specialty-social .tm-row.is-on:not(:has(~ .tm-row.is-on))::before{transform:scaleX(1)}
+.specialty-social .tm-row h3{transition:color .4s}
+.specialty-social .tm-row.is-on:not(:has(~ .tm-row.is-on)) h3{color:#26282A}
+.specialty-social .tm-row.is-on:not(:has(~ .tm-row.is-on)) .specialty-number{font-weight:600}
+.specialty-social .tm-row.is-on:has(~ .tm-row.is-on) .specialty-number{color:#58595B}
+/* without the script no row is ever «being read»: all four numbers take the colour, so the section is not left grey */
+main.specialty-social:not(.tm-on) .specialty-domains .specialty-number{color:var(--specialty-color)}
+/* «Το σπιτάκι»: the kitchen of the flat, cut so that the mixer on the left stays whole and the yellow door closes the right */
+.specialty-social .specialty-dark .specialty-photo img{object-position:62% 50%}
+/* three points, not steps: no numbers. Each point has a dot sitting on its line; the line is drawn and the dot lights up
+   green as the reading reaches the point (--p from the scroll progress of the list, --k the index written by the script).
+   Without JS and with reduced motion --p is 1: three full lines, three lit dots.
+   position:relative is stated here: otherwise it comes only from the script's .tm-rules. */
+.specialty-social .specialty-process-list li{position:relative;--on:clamp(0,calc((var(--p,1) * 3 - var(--k,0)) * 5),1);padding-top:30px;margin-top:36px}
+.specialty-social .specialty-dark .specialty-process-list>li::before{content:"";display:block;position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--accent);transform:scaleX(clamp(0,calc(var(--p,1) * 3 - var(--k,0)),1));transform-origin:left;transition:transform .2s linear;transition-delay:0s}
+.specialty-social .specialty-process-list .specialty-number{display:block;position:absolute;left:0;top:-8px;z-index:1;width:15px;height:15px;border-radius:50%;margin:0;padding:0;font-size:0;line-height:0;border:1.5px solid rgba(255,255,255,.6);background:#58595B;box-shadow:inset 0 0 0 8px rgb(141 198 63 / var(--on)),0 0 0 5px rgb(141 198 63 / calc(var(--on) * .28));transition:box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.specialty-social .specialty-process-list .specialty-number{border-color:color-mix(in srgb,#8DC63F calc(var(--on) * 100%),rgba(255,255,255,.6))}
+.specialty-social .specialty-process-list h3{font-size:20px}
+.specialty-social .specialty-process-list p{font-size:15px;line-height:1.8}
+/* reduced motion: nothing is drawn or faded, the settled state is shown at once */
+@media (prefers-reduced-motion:reduce){
+  .specialty-social .tm-row::before,.specialty-social .tm-row h3{transition:none}
+  .specialty-social .specialty-dark .specialty-process-list>li::before,.specialty-social .specialty-process-list .specialty-number{transition:none}
+}
+
+main.specialty-psychotherapy{--accent:var(--specialty-color)}
+.specialty-psychotherapy .specialty-accent{display:block;color:var(--accent)}
+.specialty-psychotherapy .tm-rule{display:none}
+.specialty-psychotherapy .specialty-hero .hero-plane img{object-position:50% 75%}
+.specialty-psychotherapy .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(26,27,25,.86),rgba(26,27,25,.79) 54%,transparent 84%),linear-gradient(0deg,rgba(26,27,25,.25),transparent 52%)}
+.specialty-psychotherapy .specialty-hero-copy>p{max-width:530px;text-wrap:balance}
+.specialty-psychotherapy .specialty-hero-copy{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.32)}
+.specialty-psychotherapy .specialty-intro-copy .specialty-accent{color:#AB5400}
+.specialty-psychotherapy .specialty-intro-copy h2{font-size:clamp(26px,3vw,40px);line-height:1.2}
+main.specialty-psychotherapy .specialty-signs .specialty-context-note{border-left-color:var(--accent);color:#fff;font-size:14px}
+main.specialty-psychotherapy .specialty-signs .specialty-signs-list li>span{color:#fff}
+main.specialty-psychotherapy .specialty-signs .specialty-signs-list li:is(.is-on,.is-past)>span{color:#FFCB86}
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+  .specialty-psychotherapy .tm-steps>li:not(.is-on,.is-past){opacity:.86}
+}
+main.specialty-psychotherapy .specialty-focus{background:#FFF5EA}
+.specialty-psychotherapy .specialty-domains>li{position:relative;opacity:1}
+.specialty-psychotherapy .specialty-domains .tm-row .specialty-number{color:#58595B;transition:none}
+@media (prefers-reduced-motion:no-preference){
+  .specialty-psychotherapy .specialty-domains>li.is-reading::before{content:"";position:absolute;inset:-1px 0 auto;height:3px;background:var(--accent);transform-origin:left;animation:tmRule .95s cubic-bezier(.3,.1,.25,1)}
+  .specialty-psychotherapy .specialty-domains>li.is-reading h3{color:#26282A}
+  .specialty-psychotherapy .specialty-domains>li.is-reading .specialty-number{color:#AB5400;font-weight:600}
+}
+main.specialty-psychotherapy .specialty-dark .specialty-process-layout{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);align-items:start;gap:clamp(36px,6vw,90px)}
+main.specialty-psychotherapy .specialty-dark .specialty-process-layout>h2{margin:0}
+main.specialty-psychotherapy .specialty-dark .specialty-process-layout .specialty-process-list{display:block;--circle:48px}
+main.specialty-psychotherapy .specialty-dark .specialty-process-layout .specialty-process-list>li{position:relative;margin:0;padding:0 0 42px calc(var(--circle) + var(--gutter,22px));border:0;opacity:1;--step:calc(var(--p,1) * 2.9 - var(--k,0));--on:1}
+@supports (opacity:round(up,.5,1)){
+  .specialty-psychotherapy .specialty-process-list .specialty-number{--on:clamp(0,round(up,var(--step),1),1)}
+}
+main.specialty-psychotherapy .specialty-dark .specialty-process-list>li:last-child{padding-bottom:0}
+.specialty-psychotherapy .specialty-process-list>li::before{content:none}
+.specialty-psychotherapy .specialty-process-list>li:not(:last-child)::after{content:"";position:absolute;top:var(--circle);bottom:0;left:calc(var(--circle) / 2 - 1px);width:2px;background:linear-gradient(var(--accent),var(--accent)) top / 100% clamp(0%,calc((var(--step) - .16) * 120%),100%) no-repeat,rgba(255,255,255,.32)}
+.specialty-psychotherapy .specialty-process-list .specialty-number{display:grid;place-items:center;position:absolute;top:0;left:0;width:var(--circle);height:var(--circle);padding:0;border-radius:50%;border:2px solid #fff;font-size:16px;font-weight:700;line-height:1;background:color-mix(in srgb,var(--accent) calc(var(--on) * 100%),transparent);border-color:color-mix(in srgb,var(--accent) calc(var(--on) * 100%),#fff);color:color-mix(in srgb,#26282A calc(var(--on) * 100%),#fff)}
+.specialty-psychotherapy .specialty-process-list h3{font-size:20px;line-height:1.4}
+.specialty-psychotherapy .specialty-process-list p{font-size:15px;line-height:1.8}
+.specialty-psychotherapy .specialty-process-list strong{font-weight:700;color:white}
+@media (max-width:1199px){
+  .specialty-psychotherapy .specialty-hero .hero-scrim-b{background:linear-gradient(90deg,rgba(26,27,25,.84),rgba(26,27,25,.79) 61%,transparent 100%)}
+}
+@media (max-width:900px){
+  main.specialty-psychotherapy .specialty-dark .specialty-process-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .specialty-psychotherapy .specialty-hero>div{min-height:540px}
+  .specialty-psychotherapy .specialty-hero .hero-plane img{object-position:30% center}
+  .specialty-psychotherapy .specialty-hero .hero-scrim-b{background:linear-gradient(0deg,rgba(26,27,25,.9),rgba(26,27,25,.77) 62%,rgba(26,27,25,.64) 73%,transparent 98%)}
+  .specialty-psychotherapy .specialty-hero h1{font-size:clamp(30px,8.7vw,36px)}
+  main.specialty-psychotherapy .specialty-dark .specialty-process-layout .specialty-process-list{--circle:38px;--gutter:14px}
+  .specialty-psychotherapy .specialty-process-list h3{font-size:18px}
+}
